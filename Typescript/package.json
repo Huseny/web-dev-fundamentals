@@ -1,0 +1,58 @@
+{
+  "name": "typescript-masterclass",
+  "version": "1.0.0",
+  "description": "Comprehensive, beginner-to-advanced TypeScript curriculum for Web Development Fundamentals",
+  "main": "index.ts",
+  "scripts": {
+    "01:primitives": "npx -y tsx 01-primitives-and-inference/01-primitive-types.ts",
+    "01:inference": "npx -y tsx 01-primitives-and-inference/02-type-inference.ts",
+    "01:special": "npx -y tsx 01-primitives-and-inference/03-special-types.ts",
+    "01:exercises": "npx -y tsx 01-primitives-and-inference/exercises.ts",
+
+    "02:functions": "npx -y tsx 02-functions/01-function-basics.ts",
+    "02:optional": "npx -y tsx 02-functions/02-optional-and-default.ts",
+    "02:callbacks": "npx -y tsx 02-functions/03-function-types-and-callbacks.ts",
+    "02:exercises": "npx -y tsx 02-functions/exercises.ts",
+
+    "03:aliases": "npx -y tsx 03-interfaces-and-type-aliases/01-type-aliases.ts",
+    "03:interfaces": "npx -y tsx 03-interfaces-and-type-aliases/02-interfaces.ts",
+    "03:comparison": "npx -y tsx 03-interfaces-and-type-aliases/03-interfaces-vs-types.ts",
+    "03:exercises": "npx -y tsx 03-interfaces-and-type-aliases/exercises.ts",
+
+    "04:arrays": "npx -y tsx 04-arrays-tuples-enums/01-arrays-and-readonly.ts",
+    "04:tuples": "npx -y tsx 04-arrays-tuples-enums/02-tuples.ts",
+    "04:enums": "npx -y tsx 04-arrays-tuples-enums/03-enums-vs-literal-unions.ts",
+    "04:exercises": "npx -y tsx 04-arrays-tuples-enums/exercises.ts",
+
+    "05:unions": "npx -y tsx 05-unions-and-narrowing/01-basic-unions.ts",
+    "05:discriminated": "npx -y tsx 05-unions-and-narrowing/02-discriminated-unions.ts",
+    "05:exercises": "npx -y tsx 05-unions-and-narrowing/exercises.ts",
+
+    "06:intersections": "npx -y tsx 06-intersections-and-composition/01-basic-intersections.ts",
+    "06:comparison": "npx -y tsx 06-intersections-and-composition/02-unions-vs-intersections.ts",
+    "06:exercises": "npx -y tsx 06-intersections-and-composition/exercises.ts",
+
+    "07:generics": "npx -y tsx 07-generics-and-constraints/01-generic-functions.ts",
+    "07:constraints": "npx -y tsx 07-generics-and-constraints/02-generic-constraints.ts",
+    "07:exercises": "npx -y tsx 07-generics-and-constraints/exercises.ts",
+
+    "08:utilities": "npx -y tsx 08-utility-types/01-transformation-utilities.ts",
+    "08:record-pick": "npx -y tsx 08-utility-types/02-selection-and-records.ts",
+    "08:advanced-utils": "npx -y tsx 08-utility-types/03-conditional-utilities.ts",
+    "08:exercises": "npx -y tsx 08-utility-types/exercises.ts",
+
+    "09:capstone": "npx -y tsx 09-real-world-capstone/ecommerce-pipeline.ts"
+  },
+  "keywords": [
+    "typescript",
+    "web-development",
+    "fundamentals",
+    "generics",
+    "unions",
+    "intersections",
+    "utility-types",
+    "beginner-friendly"
+  ],
+  "author": "TypeScript Masterclass",
+  "license": "MIT"
+}
