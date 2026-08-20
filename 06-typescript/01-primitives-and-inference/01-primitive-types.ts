@@ -4,58 +4,63 @@
  * ============================================================================
  * 
  * 💡 MENTAL MODEL FOR BEGINNERS:
- * In JavaScript, types exist only at runtime in the computer's memory.
- * In TypeScript, we add "Type Annotations" during coding so the compiler
- * acts as a protective shield against bugs before your code even runs.
+ * In JavaScript, types only exist at runtime inside the computer's memory.
+ * In TypeScript, we add "Type Annotations" during coding so the TypeScript
+ * compiler acts as an intelligent shield, catching typos and mistakes BEFORE
+ * your code ever runs in a browser!
  * 
- * Syntax: `let variableName: Type = value;`
+ * Basic Syntax: `let variableName: Type = initialValue;`
  */
 
 // ----------------------------------------------------------------------------
 // 1. THE 3 CORE PRIMITIVES: string, number, boolean
 // ----------------------------------------------------------------------------
 
-// Strings: Text data (single, double quotes, or backticks)
+// A) String: Text data enclosed in single quotes, double quotes, or template backticks (``)
 let studentName: string = "Husen";
-let greeting: string = `Hello, ${studentName}!`;
+let welcomeMessage: string = `Hello, ${studentName}! Welcome to TypeScript.`;
 
-// Numbers: Both integers and floating point numbers (no int vs float distinction in JS/TS)
-let age: number = 25;
+// B) Number: Both whole integers (25) and floating-point decimals (149.99).
+// In JS and TS, there is NO separate `int` or `float` type; all numbers are 64-bit floats.
+let studentAge: number = 25;
 let accountBalance: number = 149.99;
-let hexCode: number = 0xff; // 255 in hex
+let hexColorValue: number = 0xff; // 255 in hexadecimal
 
-// Booleans: true or false (not 1 or 0, not "true")
-let isEnrolled: boolean = true;
-let hasGraduated: boolean = false;
+// C) Boolean: Strictly `true` or `false` (Not 1 or 0, not "true" string)
+let isEnrolledInCourse: boolean = true;
+let hasSubmittedAssignment: boolean = false;
 
-console.log("👉 1. Core Primitives:", { studentName, age, isEnrolled });
+console.log("👉 1. Core Primitives:", { studentName, studentAge, isEnrolledInCourse });
+
 
 // ----------------------------------------------------------------------------
 // 2. NULL AND UNDEFINED
 // ----------------------------------------------------------------------------
-// - undefined: A variable that has been declared but not yet assigned a value.
-// - null: An intentional absence of any object value.
+// - `undefined`: A variable that has been declared in memory but has NOT been given a value yet.
+// - `null`: An INTENTIONAL empty or non-existent value assigned on purpose.
 
-let unassignedData: undefined = undefined;
-let emptyResult: null = null;
+let pendingDatabaseResult: null = null;
+let unassignedVariable: undefined = undefined;
 
-// ----------------------------------------------------------------------------
-// 3. BIGINT & SYMBOL (Modern JavaScript primitives)
-// ----------------------------------------------------------------------------
-
-// BigInt: For integers larger than 2^53 - 1 (Number.MAX_SAFE_INTEGER)
-const largeNumber: bigint = 9007199254740991n;
-
-// Symbol: Unique identifier
-const secretKey: symbol = Symbol("apiKey");
-
-console.log("👉 2. BigInt sample:", largeNumber);
 
 // ----------------------------------------------------------------------------
-// 4. COMMON BEGINNER MISTAKE: String vs string (Uppercase vs Lowercase)
+// 3. BIGINT & SYMBOL (Modern JavaScript Primitives)
+// ----------------------------------------------------------------------------
+// BigInt: For numbers larger than 2^53 - 1 (Number.MAX_SAFE_INTEGER)
+const astronomicalNumber: bigint = 9007199254740991n;
+
+// Symbol: Guaranteed unique identifier
+const uniqueApiKey: symbol = Symbol("apiKey");
+
+console.log("👉 2. BigInt sample:", astronomicalNumber);
+
+
+// ----------------------------------------------------------------------------
+// 4. COMMON BEGINNER TRAP: `string` VS `String` (LOWERCASE VS UPPERCASE)
 // ----------------------------------------------------------------------------
 // ⚠️ ALWAYS use lowercase: `string`, `number`, `boolean`.
-// ❌ DO NOT use uppercase `String`, `Number`, `Boolean` (these refer to JS Wrapper Objects!).
+// ❌ DO NOT use uppercase `String`, `Number`, `Boolean`!
+// (Uppercase refers to the rare JavaScript Object wrapper, not the primitive type!).
 
-let correctWay: string = "clean code";
-// let incorrectWay: String = "avoid this";
+let correctPrimitive: string = "Always use lowercase string";
+// let incorrectWrapper: String = "Avoid this!";

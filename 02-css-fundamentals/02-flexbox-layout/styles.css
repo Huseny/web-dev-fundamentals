@@ -1,80 +1,146 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ==========================================================================
+   LESSON 2.2: CSS FLEXBOX (1D LAYOUT SYSTEM)
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
   background-color: #f1f5f9;
   padding: 30px;
   color: #0f172a;
 }
 
 h1 { margin-bottom: 24px; }
-h2 { margin-bottom: 12px; font-size: 1.15rem; }
+h2 { margin-bottom: 12px; font-size: 1.15rem; color: #334155; }
 
 .card {
   background: white;
-  padding: 20px;
-  border-radius: 10px;
+  padding: 24px;
+  border-radius: 12px;
   margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-/* 1. Centering Container */
+/* 
+  ===========================================================================
+  1. THE PERFECT CENTER (Flexbox's most famous superpower!)
+  ===========================================================================
+  In old CSS, vertically centering an element was notoriously difficult.
+  With Flexbox, it takes only 3 lines on the parent container!
+*/
 .center-container {
   display: flex;
-  justify-content: center; /* Horizontally center */
-  align-items: center;     /* Vertically center */
+  justify-content: center; /* Centers children horizontally along main-axis */
+  align-items: center;     /* Centers children vertically along cross-axis */
   height: 140px;
   background-color: #e0f2fe;
   border-radius: 8px;
+  border: 1px dashed #0284c7;
 }
+
 .pill {
   background: #0284c7;
   color: white;
   padding: 10px 24px;
   border-radius: 50px;
-  font-weight: bold;
+  font-weight: 700;
+  box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
 }
 
-/* 2. Responsive Navbar */
+/* 
+  ===========================================================================
+  2. RESPONSIVE NAVIGATION BAR (justify-content: space-between)
+  ===========================================================================
+  `space-between` automatically pushes the first item (Logo) to the far left,
+  and the last item (Button) to the far right, distributing middle links evenly.
+*/
 .navbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: space-between; /* Pushes outer items to left and right edges */
+  align-items: center;            /* Vertically aligns logo, links, and button */
   background: #0f172a;
   color: white;
-  padding: 14px 20px;
-  border-radius: 8px;
+  padding: 14px 24px;
+  border-radius: 10px;
 }
-.logo { font-weight: bold; font-size: 1.2rem; }
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 24px; /* Space between each navigation item */
   list-style: none;
 }
-.nav-links a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover { color: white; }
+
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
 .nav-btn {
   background: #38bdf8;
   color: #0f172a;
   border: none;
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: 6px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
-/* 3. Flex Wrap Grid */
+.nav-btn:hover {
+  background: #7dd3fc;
+}
+
+/* 
+  ===========================================================================
+  3. FLEX WRAP CARD GRID
+  ===========================================================================
+  - `flex-wrap: wrap`: Allows items to drop down to the next row when screen narrows!
+  - `gap: 16px`: Modern way to add spacing between flex items without margin hacks.
+*/
 .flex-cards {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
+
 .flex-item {
-  flex: 1 1 200px; /* grow, shrink, basis */
+  /* 
+    `flex: flex-grow flex-shrink flex-basis`
+    - `1` (grow): Expand to fill leftover horizontal room.
+    - `1` (shrink): Shrink if container is too small.
+    - `200px` (basis): Ideal starting width before growing/shrinking.
+  */
+  flex: 1 1 200px;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
-  padding: 20px;
+  padding: 24px;
   border-radius: 8px;
   text-align: center;
   font-weight: 600;
+  color: #334155;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.flex-item:hover {
+  transform: translateY(-3px);
+  border-color: #0284c7;
+  color: #0284c7;
 }

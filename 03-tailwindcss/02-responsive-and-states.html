@@ -1,47 +1,83 @@
 <!DOCTYPE html>
+<!-- 
+  =============================================================================
+  LESSON 3.2: RESPONSIVE BREAKPOINTS & INTERACTIVE STATES (HOVER / GROUP)
+  =============================================================================
+  
+  💡 BEGINNER NOTE ON PSEUDO-CLASSES:
+  - `hover:bg-blue-700`: Changes background when mouse hovers over THIS element.
+  - `group`: Placed on a parent container to turn it into an event monitor.
+  - `group-hover:text-white`: Placed on a CHILD element -> Triggers child styling
+    whenever ANY part of the parent `.group` is hovered!
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>02: Responsive Modifiers & Interactive States</title>
+  <title>02: Responsive Modifiers & Interactive States Explained</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-100 p-8 font-sans">
+<body class="bg-slate-100 p-6 md:p-12 font-sans">
 
   <div class="max-w-4xl mx-auto space-y-8">
     <header>
       <h1 class="text-3xl font-extrabold text-slate-900">Tailwind: Responsive & Interactive States</h1>
-      <p class="text-slate-600">Resize screen to see responsive grid; hover cards to see group transitions.</p>
+      <p class="text-slate-600 mt-1">Resize screen to see responsive grid; hover cards to observe group transitions.</p>
     </header>
 
-    <!-- Responsive Grid: 1 col on mobile, 2 on tablet (sm:), 3 on desktop (lg:) -->
+    <!-- 
+      =======================================================================
+      RESPONSIVE GRID LAYOUT:
+      - `grid`: `display: grid;`
+      - `grid-cols-1`: 1 column on mobile phones (< 640px)
+      - `sm:grid-cols-2`: 2 columns on small tablets (>= 640px)
+      - `lg:grid-cols-3`: 3 columns on desktops (>= 1024px)
+      - `gap-6`: 1.5rem (24px) spacing between all cards
+      =======================================================================
+    -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       
-      <!-- Card 1: Interactive Hover -->
+      <!-- 
+        =====================================================================
+        CARD 1: HOVER ELEVATION & GROUP HOVER
+        =====================================================================
+        - `group`: Marks this card as the hover parent.
+        - `hover:shadow-xl`: Raises the card shadow on hover.
+        - `hover:-translate-y-1`: Lifts the card upwards by 4px on hover.
+        - `transition duration-300`: Animates transforms and colors smoothly over 300ms.
+      -->
       <div class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-indigo-400 hover:-translate-y-1 transition duration-300 cursor-pointer">
-        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-indigo-600 group-hover:text-white transition">
+        <!-- Icon: Background changes to indigo-600 when parent `group` is hovered! -->
+        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
           ⚡
         </div>
+        <!-- Heading: Text color changes to indigo-600 when parent `group` is hovered! -->
         <h3 class="text-lg font-bold text-slate-800 mt-4 group-hover:text-indigo-600 transition">Lightning Fast</h3>
-        <p class="text-slate-500 text-sm mt-2">Zero CSS bloat in production with automated PurgeCSS pruning.</p>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">
+          Zero CSS bloat in production with automated PurgeCSS pruning unused utility classes.
+        </p>
       </div>
 
-      <!-- Card 2: Interactive Focus & Rings -->
+      <!-- CARD 2 -->
       <div class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-pink-400 hover:-translate-y-1 transition duration-300 cursor-pointer">
-        <div class="w-12 h-12 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-pink-600 group-hover:text-white transition">
+        <div class="w-12 h-12 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-pink-600 group-hover:text-white transition duration-300">
           🎯
         </div>
         <h3 class="text-lg font-bold text-slate-800 mt-4 group-hover:text-pink-600 transition">Design Precision</h3>
-        <p class="text-slate-500 text-sm mt-2">Harmonious spacing, colors, and typography scales out of the box.</p>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">
+          Harmonious spacing, colors, and typography scales out of the box.
+        </p>
       </div>
 
-      <!-- Card 3 -->
+      <!-- CARD 3 -->
       <div class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-emerald-400 hover:-translate-y-1 transition duration-300 cursor-pointer">
-        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-emerald-600 group-hover:text-white transition">
+        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
           📱
         </div>
         <h3 class="text-lg font-bold text-slate-800 mt-4 group-hover:text-emerald-600 transition">Mobile-First</h3>
-        <p class="text-slate-500 text-sm mt-2">Intuitive responsive breakpoints without writing complex media queries.</p>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">
+          Intuitive responsive breakpoints without writing complex separate media queries.
+        </p>
       </div>
 
     </div>

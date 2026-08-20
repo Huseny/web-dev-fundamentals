@@ -1,40 +1,126 @@
 <!DOCTYPE html>
+<!-- 
+  =============================================================================
+  LESSON 1.3: ACCESSIBLE DATA TABLES & RESPONSIVE MULTIMEDIA
+  =============================================================================
+  
+  💡 BEGINNER NOTE ON ACCESSIBILITY (a11y):
+  - Tables are designed ONLY for displaying structured tabular data (like spreadsheets).
+  - ⚠️ NEVER use tables for laying out pages! Use CSS Grid or Flexbox instead.
+  - Using `scope="col"` and `scope="row"` tells screen readers which cell is a header
+    for which data column/row so visually impaired users can navigate cell-by-cell.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>03: HTML5 Multimedia & Accessible Data Tables</title>
+  <title>03: HTML5 Multimedia & Accessible Tables Explained</title>
+  
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 30px auto; padding: 20px; line-height: 1.6; }
-    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-    th, td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
-    th { background: #f1f5f9; font-weight: 600; }
-    tr:nth-child(even) { background: #f8fafc; }
-    caption { font-weight: bold; margin-bottom: 8px; caption-side: top; text-align: left; }
-    .media-box { background: #f8fafc; padding: 16px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 20px;
+      line-height: 1.6;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse; /* Merges adjacent cell borders into a single clean line */
+      margin: 20px 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    
+    /* Header row background */
+    thead th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+    
+    /* Zebra striping for improved reading readability */
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    
+    tbody tr:hover {
+      background: #f0fdf4;
+    }
+    
+    caption {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      caption-side: top;
+      text-align: left;
+      color: #1e293b;
+    }
+    
+    .media-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 24px 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-box {
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      padding: 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
-  <h1>Multimedia & Accessible Tables</h1>
+  <h1>Accessible Tables & Responsive Media</h1>
 
   <!-- ==================================================================== -->
-  <!-- 1. ACCESSIBLE DATA TABLE -->
+  <!-- 1. ACCESSIBLE DATA TABLE DEMO                                        -->
   <!-- ==================================================================== -->
   <section>
-    <h2>Frontend Frameworks Comparison</h2>
+    <h2>1. Structured Data Table</h2>
+
+    <div class="info-box">
+      <strong>💡 Screen Reader Note:</strong> When a blind user tabs through this table, 
+      the screen reader speaks: <em>"React, Creator Meta, Language TypeScript..."</em> 
+      because of <code>scope="col"</code> and <code>scope="row"</code>!
+    </div>
+
     <table>
-      <caption>Comparison of Top Modern Frontend Frameworks (2026)</caption>
+      <!-- <caption>: The accessible title describing what data this table represents -->
+      <caption>Frontend Frameworks Architectural Comparison (2026)</caption>
+      
+      <!-- <thead>: Table Header row containing column titles -->
       <thead>
         <tr>
+          <!-- `scope="col"` declares this <th> is the header for the entire column below it -->
           <th scope="col">Framework</th>
           <th scope="col">Creator / Backing</th>
           <th scope="col">Primary Language</th>
-          <th scope="col">State Paradigm</th>
+          <th scope="col">Core State Paradigm</th>
         </tr>
       </thead>
+      
+      <!-- <tbody>: Main body rows containing the actual data items -->
       <tbody>
         <tr>
+          <!-- `scope="row"` declares this <th> is the header for this specific horizontal row -->
           <th scope="row">React</th>
           <td>Meta / Open Source</td>
           <td>JavaScript / TypeScript (JSX)</td>
@@ -53,29 +139,51 @@
           <td>Runes & Reactive Declarations</td>
         </tr>
       </tbody>
+      
+      <!-- <tfoot>: Summary or footnote row at the bottom of the table -->
       <tfoot>
         <tr>
-          <td colspan="4"><em>Note: All three frameworks support full TypeScript integration.</em></td>
+          <td colspan="4">
+            <em>💡 Note: All three frameworks support enterprise TypeScript integration natively.</em>
+          </td>
         </tr>
       </tfoot>
     </table>
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 2. RESPONSIVE IMAGES & PICTURE ELEMENT -->
+  <!-- 2. RESPONSIVE IMAGES WITH <picture> AND <source>                     -->
   <!-- ==================================================================== -->
-  <section class="media-box">
-    <h2>Responsive Images with &lt;picture&gt;</h2>
+  <section class="media-card">
+    <h2>2. Responsive Art Direction with &lt;picture&gt;</h2>
+    
+    <p>
+      The <code>&lt;picture&gt;</code> element allows browsers to download different image sizes 
+      or modern formats (AVIF, WebP) depending on the user's screen width, saving mobile bandwidth!
+    </p>
+
     <picture>
-      <!-- Serve WebP / AVIF if browser supports it -->
-      <source srcset="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" media="(min-width: 600px)">
-      <!-- Fallback image -->
-      <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
-           alt="Code editor showing JavaScript code on computer screen" 
-           loading="lazy" 
-           width="600" 
-           height="350"
-           style="max-width: 100%; height: auto; border-radius: 8px;">
+      <!-- 
+        If screen width is 600px or wider, load the high-resolution 600px image:
+      -->
+      <source 
+        srcset="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+        media="(min-width: 600px)"
+      >
+      <!-- 
+        Fallback <img>: Loaded on smaller screens, or if <picture> is unsupported.
+        - `loading="lazy"`: Defers loading until the image scrolls near viewport (huge performance boost!).
+        - `alt`: Descriptive text for accessibility and search engines.
+        - `width` and `height`: Prevents Cumulative Layout Shift (CLS) as page loads.
+      -->
+      <img 
+        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+        alt="Laptop screen displaying colorful code in a dark mode code editor" 
+        loading="lazy" 
+        width="600" 
+        height="350"
+        style="max-width: 100%; height: auto; border-radius: 8px; display: block; margin-top: 10px;"
+      >
     </picture>
   </section>
 

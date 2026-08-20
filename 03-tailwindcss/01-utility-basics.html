@@ -1,21 +1,54 @@
 <!DOCTYPE html>
+<!-- 
+  =============================================================================
+  LESSON 3.1: TAILWIND CSS UTILITY FUNDAMENTALS
+  =============================================================================
+  
+  💡 BEGINNER NOTE:
+  - This file loads Tailwind via the Play CDN (`cdn.tailwindcss.com`) for instant 
+    experimentation with zero build tools.
+  - Notice how we style borders, backgrounds, paddings, flexbox, and typography
+    by composing small, single-purpose classes directly inside `class="..."`.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>01: TailwindCSS Utility Basics</title>
-  <!-- Tailwind CSS Play CDN (Instant Preview) -->
+  <title>01: TailwindCSS Utility Basics Explained</title>
+  <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+<!-- 
+  `bg-slate-50`: Sets background color to light slate (#f8fafc)
+  `text-slate-900`: Sets high-contrast readable dark text (#0f172a)
+  `p-8`: Sets padding to 2rem (32px) on all sides
+  `font-sans`: Uses modern system sans-serif font stack
+-->
 <body class="bg-slate-50 text-slate-900 p-8 font-sans">
 
+  <!-- 
+    `max-w-3xl`: Caps container width at 48rem (768px)
+    `mx-auto`: Sets `margin-left: auto; margin-right: auto;` (Centers container horizontally!)
+    `space-y-8`: Adds 2rem (32px) vertical margin between every direct child element
+  -->
   <div class="max-w-3xl mx-auto space-y-8">
+    
     <header class="border-b border-slate-200 pb-4">
+      <!-- `text-3xl font-extrabold tracking-tight`: Large, bold, modern heading style -->
       <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Tailwind CSS Utility Fundamentals</h1>
       <p class="text-slate-500 mt-1">Spacing, Colors, Typography, Borders, and Shadows directly in markup.</p>
     </header>
 
-    <!-- 1. Spacing & Color Box -->
+    <!-- 
+      =======================================================================
+      CARD 1: SPACING & COLORS
+      =======================================================================
+      - `p-6`: `padding: 1.5rem` (24px)
+      - `bg-white`: `background-color: #ffffff`
+      - `rounded-xl`: `border-radius: 0.75rem` (12px)
+      - `shadow-sm`: `box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05)`
+      - `border border-slate-200`: `border: 1px solid #e2e8f0`
+    -->
     <div class="p-6 bg-white rounded-xl shadow-sm border border-slate-200">
       <h2 class="text-lg font-bold text-blue-600 mb-2">1. Spacing & Colors</h2>
       <p class="text-slate-600 leading-relaxed">
@@ -25,23 +58,36 @@
       </p>
     </div>
 
-    <!-- 2. Flexbox Alignment -->
+    <!-- 
+      =======================================================================
+      CARD 2: FLEXBOX ALIGNMENT & BADGES
+      =======================================================================
+      - `flex`: `display: flex;`
+      - `items-center`: `align-items: center;` (Vertical center)
+      - `justify-between`: `justify-content: space-between;` (Pushes items to edges)
+      - `gap-3`: `gap: 0.75rem;` (12px between flex items)
+    -->
     <div class="p-6 bg-white rounded-xl shadow-sm border border-slate-200">
-      <h2 class="text-lg font-bold text-emerald-600 mb-4">2. Flexbox Alignment</h2>
+      <h2 class="text-lg font-bold text-emerald-600 mb-4">2. Flexbox Alignment & Badges</h2>
       
-      <div class="flex items-center justify-between bg-emerald-50 p-4 rounded-lg">
+      <div class="flex items-center justify-between bg-emerald-50 p-4 rounded-lg border border-emerald-100">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-emerald-500 text-white flex items-center justify-center rounded-full font-bold">
+          <!-- Circle Checkmark Icon -->
+          <div class="w-10 h-10 bg-emerald-500 text-white flex items-center justify-center rounded-full font-bold shadow-sm">
             ✓
           </div>
           <div>
-            <h4 class="font-semibold text-slate-800">Task Completed</h4>
-            <p class="text-xs text-slate-500">Deployed to staging server</p>
+            <h4 class="font-semibold text-slate-800">Deployment Pipeline Succeeded</h4>
+            <p class="text-xs text-slate-500">Live staging server updated 2 minutes ago</p>
           </div>
         </div>
-        <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-200 text-emerald-800 rounded-full">Success</span>
+        <!-- Status Pill Badge -->
+        <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full border border-emerald-200">
+          Ready
+        </span>
       </div>
     </div>
+
   </div>
 
 </body>

@@ -4,49 +4,54 @@
  * ============================================================================
  * 
  * 💡 MENTAL MODEL FOR BEGINNERS:
- * You do NOT need to write types for everything! TypeScript is smart enough
- * to deduce ("infer") the type based on the initial value you assign.
+ * You do NOT have to write types for every single line of code!
+ * TypeScript possesses powerful **Type Inference** — it automatically deduces
+ * what type a variable is based on the initial value you assign to it.
  * 
  * Golden Rule: Let TypeScript infer types when obvious; annotate when necessary!
  */
 
 // ----------------------------------------------------------------------------
-// 1. AUTOMATIC INFERENCE WITH `let`
+// 1. AUTOMATIC TYPE INFERENCE WITH `let`
 // ----------------------------------------------------------------------------
 
-// TypeScript sees "TypeScript Bootcamp" and infers: `courseTitle: string`
+// TypeScript looks at the value "TypeScript Bootcamp" and automatically infers: `courseTitle: string`
 let courseTitle = "TypeScript Bootcamp"; 
 
+// If you try to assign a number later, TypeScript protects you:
 // courseTitle = 123; 
-// ❌ Error: Type 'number' is not assignable to type 'string'.
+// ❌ Compile Error: Type 'number' is not assignable to type 'string'.
+
 
 // ----------------------------------------------------------------------------
 // 2. `const` VS `let` INFERENCE (LITERAL TYPES)
 // ----------------------------------------------------------------------------
 
-// With `let`, TypeScript infers the broader primitive type (because it can change):
+// A) With `let`: Variable can be reassigned, so TypeScript infers the broad primitive type `string`:
 let currentRole = "guest"; // Type is `string`
-currentRole = "admin";     // Allowed
+currentRole = "admin";     // ✅ Allowed
 
-// With `const`, TypeScript infers the exact literal value (because it CANNOT change):
-const fixedRole = "guest"; // Type is strictly `"guest"`, NOT `string`!
+// B) With `const`: Variable CANNOT be reassigned, so TypeScript infers the exact literal value:
+const lockedRole = "guest"; // Type is strictly `"guest"`, NOT `string`!
 
-console.log("👉 1. Inferred Types:", { courseTitle, currentRole, fixedRole });
+console.log("👉 1. Inferred Types:", { courseTitle, currentRole, lockedRole });
+
 
 // ----------------------------------------------------------------------------
-// 3. WHEN SHOULD YOU EXPLICITLY ANNOTATE?
+// 3. WHEN SHOULD YOU EXPLICITLY ANNOTATE TYPES?
 // ----------------------------------------------------------------------------
 
-// 1) When declaring a variable without an immediate value:
-let score: number;
-score = 95; // ✅ TypeScript enforces number
+// Scenario 1: When declaring a variable without an immediate initial value:
+let userFinalScore: number;
+userFinalScore = 95; // ✅ Valid!
 
-// 2) When a variable might hold multiple types (Union):
-let id: string | number = "USER_1";
+// Scenario 2: When a variable can hold multiple types (Union):
+let databaseId: string | number = "USR_8981";
+databaseId = 404; // ✅ Valid!
 
-// 3) Function parameters (TypeScript cannot guess parameter types!):
-function calculateTotal(price: number, taxRate: number) {
-  return price + (price * taxRate); // Inferred return type is `number`
+// Scenario 3: Function parameters (TypeScript CANNOT guess parameter types):
+function calculateInvoiceTotal(subtotal: number, taxRate: number) {
+  return subtotal + (subtotal * taxRate); // Inferred return type is `number`
 }
 
-console.log("👉 2. Calculated total:", calculateTotal(100, 0.15));
+console.log("👉 2. Calculated invoice total:", calculateInvoiceTotal(100, 0.15));

@@ -1,40 +1,129 @@
 <!DOCTYPE html>
+<!-- 
+  =============================================================================
+  LESSON 1.1: SEMANTIC HTML5 DOCUMENT STRUCTURE
+  =============================================================================
+  
+  💡 BEGINNER NOTE:
+  - An HTML file is read by the web browser from TOP to BOTTOM.
+  - `<!DOCTYPE html>` is not an HTML tag; it is an instruction to the browser
+    that this document follows modern HTML5 standards (prevents "Quirks Mode").
+  - `lang="en"` tells screen readers (for visually impaired users) and translation
+    tools (like Google Translate) that the primary language is English.
+-->
 <html lang="en">
 <head>
-  <!-- 1. Technical Metadata -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A comprehensive example of modern, semantic HTML5 document structure.">
-  <meta name="author" content="Web Development Fundamentals Mentor">
-  <title>01: Semantic HTML5 Structure</title>
+  <!-- 
+    ===========================================================================
+    THE <head> SECTION: INVISIBLE METADATA & BROWSER CONFIGURATION
+    ===========================================================================
+    Everything in <head> is NOT drawn on the screen directly. It configures
+    how the browser parses text, displays the tab title, and handles mobile screens.
+  -->
 
-  <!-- Basic inline styles for easy visual demonstration -->
+  <!-- Character Encoding: UTF-8 allows characters from all world languages, plus emojis 😊 🎉 -->
+  <meta charset="UTF-8">
+
+  <!-- 
+    Mobile Viewport Tag:
+    - `width=device-width`: Sets the width of the page to match the physical screen width of the phone.
+    - `initial-scale=1.0`: Sets the initial zoom level to 100% (prevents mobile browsers from zooming out).
+    ⚠️ CRUCIAL: Without this tag, your website will look like a tiny desktop page on mobile phones!
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Description: Appears as the summary snippet under your link in Google Search results -->
+  <meta name="description" content="A beginner-friendly guide to understanding modern, accessible Semantic HTML5.">
+  
+  <!-- Author Attribution -->
+  <meta name="author" content="Web Development Fundamentals Mentor">
+
+  <!-- Browser Tab Title -->
+  <title>01: Semantic HTML5 Structure Explained</title>
+
+  <!-- Internal CSS styles for visual demonstration of semantic landmarks -->
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #222; }
-    header, nav, main, article, section, aside, footer { border: 2px dashed #888; padding: 15px; margin: 10px 0; border-radius: 8px; }
-    header { background-color: #e3f2fd; }
-    nav { background-color: #bbdefb; }
-    main { background-color: #f1f8e9; }
-    article { background-color: #ffffff; border-style: solid; }
-    aside { background-color: #fff3e0; }
-    footer { background-color: #eceff1; }
-    .tag-badge { background: #333; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; font-family: monospace; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+    
+    /* Visual border boxes to show where semantic landmark elements start and end */
+    header, nav, main, article, section, aside, footer {
+      border: 2px dashed #94a3b8;
+      padding: 18px;
+      margin: 14px 0;
+      border-radius: 8px;
+    }
+    
+    header { background-color: #e0f2fe; border-color: #0284c7; }
+    nav { background-color: #bae6fd; border-color: #0369a1; }
+    main { background-color: #f0fdf4; border-color: #16a34a; }
+    article { background-color: #ffffff; border-style: solid; border-color: #cbd5e1; }
+    section { background-color: #f8fafc; border-color: #94a3b8; }
+    aside { background-color: #fef3c7; border-color: #d97706; }
+    footer { background-color: #f1f5f9; border-color: #64748b; }
+    
+    .tag-badge {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    
+    .note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
   </style>
 </head>
 <body>
+  <!-- 
+    ===========================================================================
+    THE <body> SECTION: VISIBLE CONTENT
+    ===========================================================================
+    Everything inside <body> will be rendered onto the screen for the user.
+  -->
 
   <!-- ==================================================================== -->
-  <!-- 1. HEADER: Branding, Site Title, and Global Navigation -->
+  <!-- 1. <header>: Introductory content, site branding, or page titles    -->
   <!-- ==================================================================== -->
   <header>
-    <span class="tag-badge">&lt;header&gt;</span>
-    <h1>Tech Horizon Blog</h1>
-    <p>Exploring the frontiers of modern web development and software engineering.</p>
+    <span class="tag-badge">&lt;header&gt; Landmark</span>
+    <!-- 
+      Heading Hierarchy Rule:
+      Each HTML page should have exactly ONE <h1> representing the primary topic of the page.
+      Never skip levels (e.g. going directly from <h1> to <h4>).
+    -->
+    <h1>Tech Horizon Academy</h1>
+    <p>Empowering the next generation of web developers with clean fundamentals.</p>
     
-    <!-- Navigation Bar -->
+    <!-- 
+      ====================================================================
+      2. <nav>: Navigation landmark containing links to other pages/sections
+      ====================================================================
+      - `aria-label="Main Navigation"`: Gives screen readers an audio description
+        of this navigation menu.
+    -->
     <nav aria-label="Main Navigation">
-      <span class="tag-badge">&lt;nav&gt;</span>
-      <ul>
+      <span class="tag-badge">&lt;nav&gt; Landmark</span>
+      <!-- Lists: <ul> = Unordered (bullet points), <ol> = Ordered (numbered) -->
+      <ul style="display: flex; gap: 15px; list-style: none; padding: 0;">
+        <!-- <a> = Anchor tag: `href` specifies the destination URL or #anchor -->
         <li><a href="#home">Home</a></li>
         <li><a href="#articles">Articles</a></li>
         <li><a href="#about">About</a></li>
@@ -44,26 +133,47 @@
   </header>
 
   <!-- ==================================================================== -->
-  <!-- 2. MAIN: Unique primary content of this specific page -->
+  <!-- 3. <main>: The unique, dominant content of this specific document    -->
   <!-- ==================================================================== -->
+  <!-- 
+    ⚠️ RULE: There can only be ONE visible <main> element per page!
+    Do not put recurring sidebars, navigation bars, or footers inside <main>.
+  -->
   <main id="main-content">
-    <span class="tag-badge">&lt;main&gt;</span>
-    <h2>Latest Web Insights</h2>
+    <span class="tag-badge">&lt;main&gt; Landmark</span>
+    <h2>Latest Web Development Insights</h2>
 
-    <!-- ARTICLE: Self-contained, syndicatable content piece -->
+    <div class="note-box">
+      <strong>💡 Mental Model:</strong> Screen reader users can press a shortcut key to jump 
+      directly into <code>&lt;main&gt;</code>, skipping past long navigation menus!
+    </div>
+
+    <!-- 
+      ==================================================================
+      4. <article>: A self-contained piece of content that could be
+         distributed or syndicated independently (e.g. blog post, tweet, news story)
+      ==================================================================
+    -->
     <article id="articles">
       <span class="tag-badge">&lt;article&gt;</span>
+      
       <header>
         <h3>Why Semantic HTML Matters More Than Ever</h3>
+        <!-- <time> tag: Machine-readable datetime attribute helps search engines index dates -->
         <p>Published on <time datetime="2026-08-20">August 20, 2026</time> by <strong>Sarah Dev</strong></p>
       </header>
 
+      <!-- 
+        ================================================================
+        5. <section>: A thematic grouping of content, typically with a heading
+        ================================================================
+      -->
       <section>
         <span class="tag-badge">&lt;section&gt;</span>
-        <h4>1. Accessibility (a11y)</h4>
+        <h4>1. Web Accessibility (a11y)</h4>
         <p>
-          Screen readers use semantic tags like <code>&lt;nav&gt;</code> and <code>&lt;main&gt;</code> 
-          to let visually impaired users jump directly to relevant landmarks on the page.
+          Screen readers use semantic tags like <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, 
+          and <code>&lt;button&gt;</code> to announce what an element is and how users can interact with it.
         </p>
       </section>
 
@@ -71,8 +181,8 @@
         <span class="tag-badge">&lt;section&gt;</span>
         <h4>2. Search Engine Optimization (SEO)</h4>
         <p>
-          Search engine bots (Google, Bing) reward properly structured content with higher search rankings
-          because semantic elements make content hierarchy clear.
+          Search bots (Google, Bing) rank pages higher when semantic landmarks make the content hierarchy 
+          crystal clear.
         </p>
       </section>
 
@@ -83,23 +193,28 @@
   </main>
 
   <!-- ==================================================================== -->
-  <!-- 3. ASIDE: Tangentially related side content (Sidebar / Ads / Related) -->
+  <!-- 6. <aside>: Tangentially related content (sidebars, author bio, ads) -->
   <!-- ==================================================================== -->
   <aside aria-label="Related Resources">
-    <span class="tag-badge">&lt;aside&gt;</span>
-    <h3>Related Resources</h3>
+    <span class="tag-badge">&lt;aside&gt; Landmark</span>
+    <h3>Recommended Learning Resources</h3>
     <ul>
-      <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+      <!-- 
+        target="_blank": Opens the link in a new browser tab.
+        rel="noopener noreferrer": Security best practice preventing the new tab from accessing `window.opener`.
+      -->
+      <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs (The Official Manual)</a></li>
       <li><a href="https://web.dev" target="_blank" rel="noopener noreferrer">web.dev by Google</a></li>
     </ul>
   </aside>
 
   <!-- ==================================================================== -->
-  <!-- 4. FOOTER: Copyright, legal notices, contact info -->
+  <!-- 7. <footer>: Copyright, legal notices, contact info at bottom of page-->
   <!-- ==================================================================== -->
   <footer>
-    <span class="tag-badge">&lt;footer&gt;</span>
+    <span class="tag-badge">&lt;footer&gt; Landmark</span>
     <p>&copy; 2026 Web Development Fundamentals Workshop. All rights reserved.</p>
+    <!-- <address>: Semantic element for author contact information -->
     <address>
       Contact mentor at: <a href="mailto:mentor@example.com">mentor@example.com</a>
     </address>

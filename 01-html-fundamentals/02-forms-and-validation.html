@@ -1,90 +1,286 @@
 <!DOCTYPE html>
+<!-- 
+  =============================================================================
+  LESSON 1.2: HTML5 FORMS, ACCESSIBILITY & NATIVE VALIDATION
+  =============================================================================
+  
+  💡 BEGINNER NOTE ON FORMS:
+  - Forms are how websites collect data from users (Logins, Search bars, Checkouts).
+  - `<form>` wraps all inputs and submits their data as Key-Value pairs:
+    `name=value` (e.g. `fullName=John+Doe&email=john%40example.com`).
+  - `action`: The URL endpoint where data is sent upon submit.
+  - `method="POST"`: Sends data securely in the HTTP request body (ideal for passwords & forms).
+  - `method="GET"`: Appends data in the URL query string (ideal for search bars: `?query=cat`).
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>02: HTML5 Forms & Native Validation</title>
+  <title>02: HTML5 Forms & Native Validation Explained</title>
+  
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 750px; margin: 30px auto; padding: 20px; line-height: 1.5; }
-    form { background: #f9fafb; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; }
-    .form-group { margin-bottom: 18px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
-      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; box-sizing: border-box;
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 20px;
+      line-height: 1.5;
+      background: #f8fafc;
+      color: #0f172a;
     }
-    input:focus, textarea:focus, select:focus { outline: 2px solid #2563eb; border-color: transparent; }
-    input:invalid:not(:placeholder-shown) { border-color: #ef4444; }
-    .hint { font-size: 0.85rem; color: #6b7280; margin-top: 4px; }
-    .radio-group, .checkbox-group { display: flex; gap: 15px; margin-top: 6px; }
-    button { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
+    
+    form {
+      background: white;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    
+    /* Style all input fields cleanly */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box; /* Ensures padding does not widen the box */
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    /* Visual focus ring for accessibility when user clicks or tabs into a field */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    /* Native HTML validation styling: Highlight invalid fields once user types */
+    input:invalid:not(:placeholder-shown) {
+      border-color: #ef4444;
+    }
+    
+    .hint {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+    
+    .radio-group label {
+      font-weight: normal;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    button[type="submit"] {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    button[type="submit"]:hover {
+      background: #1d4ed8;
+    }
+
+    .explanation-callout {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
 
-  <h1>Student Registration Form</h1>
-  <p>Demonstrates HTML5 native form inputs, accessibility associations, and validation rules.</p>
+  <h1>Student Registration & Onboarding Form</h1>
+
+  <div class="explanation-callout">
+    <strong>💡 Key Accessibility Rule:</strong> Always link every <code>&lt;label for="xyz"&gt;</code> 
+    to the matching <code>&lt;input id="xyz"&gt;</code>! This allows screen readers to announce the label 
+    and lets mobile users click the text label to focus the input.
+  </div>
 
   <form action="/submit-registration" method="POST">
     
-    <!-- Text Input with Required & MinLength -->
+    <!-- 
+      =========================================================================
+      1. TEXT INPUT
+      =========================================================================
+      - `id="fullName"`: Used by CSS, JavaScript, and `<label for="fullName">`.
+      - `name="fullName"`: Used as the KEY when sending data to the server!
+      - `required`: Prevents submission if left blank.
+      - `minlength="3"`: Enforces at least 3 characters.
+      - `autocomplete="name"`: Allows browser to autofill user's saved name.
+    -->
     <div class="form-group">
-      <label for="fullName">Full Name <span style="color:red">*</span></label>
-      <input type="text" id="fullName" name="fullName" placeholder="e.g. John Doe" required minlength="3" maxlength="50" autocomplete="name">
-      <div class="hint">Must be at least 3 characters.</div>
+      <label for="fullName">Full Name <span style="color:#ef4444" title="Required">*</span></label>
+      <input 
+        type="text" 
+        id="fullName" 
+        name="fullName" 
+        placeholder="e.g. John Doe" 
+        required 
+        minlength="3" 
+        maxlength="50" 
+        autocomplete="name"
+      >
+      <div class="hint">Must be between 3 and 50 characters.</div>
     </div>
 
-    <!-- Email Input -->
+    <!-- 
+      =========================================================================
+      2. EMAIL INPUT
+      =========================================================================
+      - `type="email"`: Mobile phones automatically show the "@" key on the keyboard!
+        Browser also verifies format (must contain @ and domain).
+    -->
     <div class="form-group">
-      <label for="userEmail">Email Address <span style="color:red">*</span></label>
-      <input type="email" id="userEmail" name="email" placeholder="name@domain.com" required autocomplete="email">
-      <div class="hint">Must be a valid email address with an @ and domain.</div>
+      <label for="userEmail">Email Address <span style="color:#ef4444" title="Required">*</span></label>
+      <input 
+        type="email" 
+        id="userEmail" 
+        name="email" 
+        placeholder="name@example.com" 
+        required 
+        autocomplete="email"
+      >
+      <div class="hint">We will never share your email with third parties.</div>
     </div>
 
-    <!-- Password with Pattern (Regex) -->
+    <!-- 
+      =========================================================================
+      3. PASSWORD INPUT
+      =========================================================================
+      - `type="password"`: Masks characters with dots (••••) for privacy.
+    -->
     <div class="form-group">
-      <label for="password">Password <span style="color:red">*</span></label>
-      <input type="password" id="password" name="password" required minlength="8" placeholder="••••••••" autocomplete="new-password">
-      <div class="hint">Minimum 8 characters.</div>
+      <label for="password">Create Password <span style="color:#ef4444" title="Required">*</span></label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        required 
+        minlength="8" 
+        placeholder="At least 8 characters" 
+        autocomplete="new-password"
+      >
+      <div class="hint">Must be a minimum of 8 characters.</div>
     </div>
 
-    <!-- Number with Min and Max limits -->
+    <!-- 
+      =========================================================================
+      4. NUMBER INPUT WITH MIN / MAX
+      =========================================================================
+      - `type="number"`: Opens numeric keypad on mobile devices.
+      - `min="0"` & `max="50"`: Restricts valid integer range.
+    -->
     <div class="form-group">
       <label for="experience">Years of Coding Experience</label>
-      <input type="number" id="experience" name="experience" min="0" max="40" step="1" value="0">
+      <input 
+        type="number" 
+        id="experience" 
+        name="experience" 
+        min="0" 
+        max="50" 
+        step="1" 
+        value="0"
+      >
+      <div class="hint">Enter 0 if you are a complete beginner!</div>
     </div>
 
-    <!-- Select Dropdown -->
+    <!-- 
+      =========================================================================
+      5. SELECT DROPDOWN
+      =========================================================================
+      - `<select>` creates a dropdown list of `<option>` elements.
+      - `value="" disabled selected`: Serves as an unselectable placeholder.
+    -->
     <div class="form-group">
-      <label for="track">Chosen Track <span style="color:red">*</span></label>
+      <label for="track">Chosen Learning Track <span style="color:#ef4444" title="Required">*</span></label>
       <select id="track" name="track" required>
         <option value="" disabled selected>-- Select a Learning Track --</option>
-        <option value="frontend">Frontend Engineering (HTML, CSS, TS, React)</option>
-        <option value="fullstack">Full-Stack Development (TypeScript & Node)</option>
-        <option value="backend">Backend Systems (APIs & Databases)</option>
+        <option value="frontend">Frontend Engineering (HTML, CSS, Tailwind, JS, TS, React)</option>
+        <option value="fullstack">Full-Stack Development (TypeScript & Node.js)</option>
+        <option value="backend">Backend & Cloud APIs</option>
       </select>
     </div>
 
-    <!-- Radio Buttons (Single choice within name group) -->
+    <!-- 
+      =========================================================================
+      6. RADIO BUTTONS (MUTUALLY EXCLUSIVE CHOICES)
+      =========================================================================
+      - ⚠️ CRUCIAL RULE: All radio buttons in a group MUST share the exact same `name="learningMode"`!
+        This tells the browser they belong together, so selecting one unchecks the others.
+    -->
     <div class="form-group">
-      <label>Preferred Learning Mode</label>
+      <label>Preferred Cohort Format</label>
       <div class="radio-group">
-        <label><input type="radio" name="learningMode" value="self-paced" checked> Self-Paced</label>
-        <label><input type="radio" name="learningMode" value="live-cohort"> Live Cohort</label>
-        <label><input type="radio" name="learningMode" value="1-on-1"> 1-on-1 Mentorship</label>
+        <label>
+          <input type="radio" name="learningMode" value="self-paced" checked> 
+          Self-Paced
+        </label>
+        <label>
+          <input type="radio" name="learningMode" value="live-cohort"> 
+          Live Cohort
+        </label>
+        <label>
+          <input type="radio" name="learningMode" value="1-on-1"> 
+          1-on-1 Mentorship
+        </label>
       </div>
     </div>
 
-    <!-- Checkbox (Multiple choices or Boolean) -->
+    <!-- 
+      =========================================================================
+      7. CHECKBOX (BOOLEAN CONSENT)
+      =========================================================================
+    -->
     <div class="form-group">
-      <label>
-        <input type="checkbox" name="agreeTerms" required> 
-        I agree to the Code of Conduct and Terms of Service <span style="color:red">*</span>
+      <label style="font-weight: normal; cursor: pointer; display: flex; align-items: flex-start; gap: 8px;">
+        <input type="checkbox" name="agreeTerms" required style="margin-top: 4px;"> 
+        <span>I agree to the Academy Code of Conduct and Terms of Service. <span style="color:#ef4444">*</span></span>
       </label>
     </div>
 
-    <!-- Submit Button -->
-    <button type="submit">Submit Application</button>
+    <!-- 
+      =========================================================================
+      8. SUBMIT BUTTON
+      =========================================================================
+      - `type="submit"`: Triggers the browser's form validation checks and dispatches data.
+    -->
+    <button type="submit">Complete Registration</button>
   </form>
 
 </body>

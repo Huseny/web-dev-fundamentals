@@ -1,32 +1,60 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ==========================================================================
+   LESSON 2.4: MOBILE-FIRST RESPONSIVE WEB DESIGN
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
   background-color: #f8fafc;
   color: #334155;
   line-height: 1.6;
 }
 
-/* Fluid Typography using clamp(min, preferred, max) */
+/* 
+  ===========================================================================
+  1. FLUID RESPONSIVE TYPOGRAPHY WITH CSS clamp()
+  ===========================================================================
+  Syntax: `font-size: clamp(MINIMUM, PREFERRED_FLUID_SIZE, MAXIMUM);`
+  
+  - On small mobile screens (< 400px): Font size locks at `1.75rem` (Never too small).
+  - On regular screens: Font size scales smoothly with viewport width (`4vw`).
+  - On huge desktop monitors (> 1600px): Font size caps at `3rem` (Never gets ridiculously huge).
+*/
 .hero {
   background: linear-gradient(135deg, #1e293b, #0f172a);
   color: white;
-  padding: 40px 20px;
+  padding: 50px 20px;
   text-align: center;
 }
+
 .hero h1 {
   font-size: clamp(1.75rem, 4vw, 3rem);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  font-weight: 800;
 }
+
 .hero p {
   font-size: clamp(1rem, 2vw, 1.25rem);
   color: #94a3b8;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-/* 1. MOBILE-FIRST BASE STYLES (< 768px) */
+/* 
+  ===========================================================================
+  2. MOBILE-FIRST BASE LAYOUT (< 768px)
+  ===========================================================================
+  💡 Rule: All styles written outside `@media` queries apply by default to mobile phones!
+  On small screens, the main content and sidebar are stacked vertically (flex-direction: column).
+*/
 .container {
   display: flex;
-  flex-direction: column; /* Stack vertically on small screens */
+  flex-direction: column; /* Stacked vertically for phones */
   gap: 20px;
   max-width: 1100px;
   margin: 30px auto;
@@ -35,22 +63,31 @@ body {
 
 .content, .sidebar {
   background: white;
-  padding: 24px;
-  border-radius: 8px;
+  padding: 28px;
+  border-radius: 10px;
   border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-/* 2. TABLET & DESKTOP BREAKPOINT (>= 768px) */
+/* 
+  ===========================================================================
+  3. TABLET & DESKTOP BREAKPOINT (Screen width >= 768px)
+  ===========================================================================
+  When the screen has at least 768px of horizontal room, switch from a vertical
+  stack to a side-by-side two-column layout!
+*/
 @media (min-width: 768px) {
   .container {
-    flex-direction: row; /* Switch to side-by-side row on desktop */
+    flex-direction: row; /* Switch to side-by-side horizontal row */
   }
 
   .content {
-    flex: 3; /* Takes 75% of space */
+    /* Takes 3 parts of available horizontal space (75% width) */
+    flex: 3;
   }
 
   .sidebar {
-    flex: 1; /* Takes 25% of space */
+    /* Takes 1 part of available horizontal space (25% width) */
+    flex: 1;
   }
 }
