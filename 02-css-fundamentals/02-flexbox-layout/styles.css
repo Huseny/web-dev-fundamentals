@@ -1,0 +1,80 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #f1f5f9;
+  padding: 30px;
+  color: #0f172a;
+}
+
+h1 { margin-bottom: 24px; }
+h2 { margin-bottom: 12px; font-size: 1.15rem; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* 1. Centering Container */
+.center-container {
+  display: flex;
+  justify-content: center; /* Horizontally center */
+  align-items: center;     /* Vertically center */
+  height: 140px;
+  background-color: #e0f2fe;
+  border-radius: 8px;
+}
+.pill {
+  background: #0284c7;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: bold;
+}
+
+/* 2. Responsive Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+}
+.logo { font-weight: bold; font-size: 1.2rem; }
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+.nav-links a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: white; }
+.nav-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 3. Flex Wrap Grid */
+.flex-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.flex-item {
+  flex: 1 1 200px; /* grow, shrink, basis */
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}

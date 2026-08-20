@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01: Box Model & Specificity</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>CSS Box Model & Selector Specificity</h1>
+
+  <section class="demo-section">
+    <h2>1. The Problem with Default `content-box` vs `border-box`</h2>
+    <div class="box content-box">
+      <strong>content-box (Default):</strong><br>
+      Width = 300px + 40px padding + 10px border = <strong>350px total!</strong>
+    </div>
+    <div class="box border-box">
+      <strong>border-box (Modern Standard):</strong><br>
+      Width is strictly 300px total (padding & border stay inside).
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>2. Selector Specificity & State Classes</h2>
+    <button class="btn btn-primary">Primary Action</button>
+    <button class="btn btn-danger">Delete Item</button>
+    <button class="btn btn-outline" disabled>Disabled State</button>
+  </section>
+
+</body>
+</html>

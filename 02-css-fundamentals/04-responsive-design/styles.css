@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* Fluid Typography using clamp(min, preferred, max) */
+.hero {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: 8px;
+}
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #94a3b8;
+}
+
+/* 1. MOBILE-FIRST BASE STYLES (< 768px) */
+.container {
+  display: flex;
+  flex-direction: column; /* Stack vertically on small screens */
+  gap: 20px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.content, .sidebar {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* 2. TABLET & DESKTOP BREAKPOINT (>= 768px) */
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row; /* Switch to side-by-side row on desktop */
+  }
+
+  .content {
+    flex: 3; /* Takes 75% of space */
+  }
+
+  .sidebar {
+    flex: 1; /* Takes 25% of space */
+  }
+}

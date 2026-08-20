@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01: TailwindCSS Utility Basics</title>
+  <!-- Tailwind CSS Play CDN (Instant Preview) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 p-8 font-sans">
+
+  <div class="max-w-3xl mx-auto space-y-8">
+    <header class="border-b border-slate-200 pb-4">
+      <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Tailwind CSS Utility Fundamentals</h1>
+      <p class="text-slate-500 mt-1">Spacing, Colors, Typography, Borders, and Shadows directly in markup.</p>
+    </header>
+
+    <!-- 1. Spacing & Color Box -->
+    <div class="p-6 bg-white rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-lg font-bold text-blue-600 mb-2">1. Spacing & Colors</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Classes like <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm text-pink-600 font-mono">p-6</code> (padding: 1.5rem), 
+        <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm text-pink-600 font-mono">bg-white</code>, and 
+        <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm text-pink-600 font-mono">rounded-xl</code> work harmoniously.
+      </p>
+    </div>
+
+    <!-- 2. Flexbox Alignment -->
+    <div class="p-6 bg-white rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-lg font-bold text-emerald-600 mb-4">2. Flexbox Alignment</h2>
+      
+      <div class="flex items-center justify-between bg-emerald-50 p-4 rounded-lg">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-emerald-500 text-white flex items-center justify-center rounded-full font-bold">
+            ✓
+          </div>
+          <div>
+            <h4 class="font-semibold text-slate-800">Task Completed</h4>
+            <p class="text-xs text-slate-500">Deployed to staging server</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-200 text-emerald-800 rounded-full">Success</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

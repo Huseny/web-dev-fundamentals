@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 04: Interactive Task List (CRUD)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; background: #f8fafc; }
+    .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .input-row { display: flex; gap: 8px; margin-bottom: 20px; }
+    input[type="text"] { flex-grow: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f1f5f9; border-radius: 6px; margin-bottom: 8px; }
+    li.completed span { text-decoration: line-through; color: #94a3b8; }
+    .delete-btn { background: #ef4444; padding: 4px 8px; font-size: 0.8rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!--
+    🎯 EXERCISE INSTRUCTIONS FOR MENTEES:
+    In script.js, implement:
+    1. Form submit listener to add new tasks to the array and re-render.
+    2. Click listener on task text to toggle task completion.
+    3. Click listener on Delete button to remove task.
+    4. Save/Load tasks from browser LocalStorage so they persist across page refreshes.
+  -->
+
+  <div class="card">
+    <h1>My Tasks</h1>
+    <form id="task-form" class="input-row">
+      <input type="text" id="task-input" placeholder="What needs to be done?" required>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul id="task-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

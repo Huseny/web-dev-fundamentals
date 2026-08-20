@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 1. Technical Metadata -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comprehensive example of modern, semantic HTML5 document structure.">
+  <meta name="author" content="Web Development Fundamentals Mentor">
+  <title>01: Semantic HTML5 Structure</title>
+
+  <!-- Basic inline styles for easy visual demonstration -->
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #222; }
+    header, nav, main, article, section, aside, footer { border: 2px dashed #888; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    header { background-color: #e3f2fd; }
+    nav { background-color: #bbdefb; }
+    main { background-color: #f1f8e9; }
+    article { background-color: #ffffff; border-style: solid; }
+    aside { background-color: #fff3e0; }
+    footer { background-color: #eceff1; }
+    .tag-badge { background: #333; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================================================================== -->
+  <!-- 1. HEADER: Branding, Site Title, and Global Navigation -->
+  <!-- ==================================================================== -->
+  <header>
+    <span class="tag-badge">&lt;header&gt;</span>
+    <h1>Tech Horizon Blog</h1>
+    <p>Exploring the frontiers of modern web development and software engineering.</p>
+    
+    <!-- Navigation Bar -->
+    <nav aria-label="Main Navigation">
+      <span class="tag-badge">&lt;nav&gt;</span>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- 2. MAIN: Unique primary content of this specific page -->
+  <!-- ==================================================================== -->
+  <main id="main-content">
+    <span class="tag-badge">&lt;main&gt;</span>
+    <h2>Latest Web Insights</h2>
+
+    <!-- ARTICLE: Self-contained, syndicatable content piece -->
+    <article id="articles">
+      <span class="tag-badge">&lt;article&gt;</span>
+      <header>
+        <h3>Why Semantic HTML Matters More Than Ever</h3>
+        <p>Published on <time datetime="2026-08-20">August 20, 2026</time> by <strong>Sarah Dev</strong></p>
+      </header>
+
+      <section>
+        <span class="tag-badge">&lt;section&gt;</span>
+        <h4>1. Accessibility (a11y)</h4>
+        <p>
+          Screen readers use semantic tags like <code>&lt;nav&gt;</code> and <code>&lt;main&gt;</code> 
+          to let visually impaired users jump directly to relevant landmarks on the page.
+        </p>
+      </section>
+
+      <section>
+        <span class="tag-badge">&lt;section&gt;</span>
+        <h4>2. Search Engine Optimization (SEO)</h4>
+        <p>
+          Search engine bots (Google, Bing) reward properly structured content with higher search rankings
+          because semantic elements make content hierarchy clear.
+        </p>
+      </section>
+
+      <footer>
+        <p>Tags: <span class="tag-badge">#HTML5</span> <span class="tag-badge">#WebDev</span> <span class="tag-badge">#a11y</span></p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ==================================================================== -->
+  <!-- 3. ASIDE: Tangentially related side content (Sidebar / Ads / Related) -->
+  <!-- ==================================================================== -->
+  <aside aria-label="Related Resources">
+    <span class="tag-badge">&lt;aside&gt;</span>
+    <h3>Related Resources</h3>
+    <ul>
+      <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+      <li><a href="https://web.dev" target="_blank" rel="noopener noreferrer">web.dev by Google</a></li>
+    </ul>
+  </aside>
+
+  <!-- ==================================================================== -->
+  <!-- 4. FOOTER: Copyright, legal notices, contact info -->
+  <!-- ==================================================================== -->
+  <footer>
+    <span class="tag-badge">&lt;footer&gt;</span>
+    <p>&copy; 2026 Web Development Fundamentals Workshop. All rights reserved.</p>
+    <address>
+      Contact mentor at: <a href="mailto:mentor@example.com">mentor@example.com</a>
+    </address>
+  </footer>
+
+</body>
+</html>

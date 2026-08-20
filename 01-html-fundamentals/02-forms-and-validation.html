@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02: HTML5 Forms & Native Validation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 750px; margin: 30px auto; padding: 20px; line-height: 1.5; }
+    form { background: #f9fafb; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; box-sizing: border-box;
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid #2563eb; border-color: transparent; }
+    input:invalid:not(:placeholder-shown) { border-color: #ef4444; }
+    .hint { font-size: 0.85rem; color: #6b7280; margin-top: 4px; }
+    .radio-group, .checkbox-group { display: flex; gap: 15px; margin-top: 6px; }
+    button { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <h1>Student Registration Form</h1>
+  <p>Demonstrates HTML5 native form inputs, accessibility associations, and validation rules.</p>
+
+  <form action="/submit-registration" method="POST">
+    
+    <!-- Text Input with Required & MinLength -->
+    <div class="form-group">
+      <label for="fullName">Full Name <span style="color:red">*</span></label>
+      <input type="text" id="fullName" name="fullName" placeholder="e.g. John Doe" required minlength="3" maxlength="50" autocomplete="name">
+      <div class="hint">Must be at least 3 characters.</div>
+    </div>
+
+    <!-- Email Input -->
+    <div class="form-group">
+      <label for="userEmail">Email Address <span style="color:red">*</span></label>
+      <input type="email" id="userEmail" name="email" placeholder="name@domain.com" required autocomplete="email">
+      <div class="hint">Must be a valid email address with an @ and domain.</div>
+    </div>
+
+    <!-- Password with Pattern (Regex) -->
+    <div class="form-group">
+      <label for="password">Password <span style="color:red">*</span></label>
+      <input type="password" id="password" name="password" required minlength="8" placeholder="••••••••" autocomplete="new-password">
+      <div class="hint">Minimum 8 characters.</div>
+    </div>
+
+    <!-- Number with Min and Max limits -->
+    <div class="form-group">
+      <label for="experience">Years of Coding Experience</label>
+      <input type="number" id="experience" name="experience" min="0" max="40" step="1" value="0">
+    </div>
+
+    <!-- Select Dropdown -->
+    <div class="form-group">
+      <label for="track">Chosen Track <span style="color:red">*</span></label>
+      <select id="track" name="track" required>
+        <option value="" disabled selected>-- Select a Learning Track --</option>
+        <option value="frontend">Frontend Engineering (HTML, CSS, TS, React)</option>
+        <option value="fullstack">Full-Stack Development (TypeScript & Node)</option>
+        <option value="backend">Backend Systems (APIs & Databases)</option>
+      </select>
+    </div>
+
+    <!-- Radio Buttons (Single choice within name group) -->
+    <div class="form-group">
+      <label>Preferred Learning Mode</label>
+      <div class="radio-group">
+        <label><input type="radio" name="learningMode" value="self-paced" checked> Self-Paced</label>
+        <label><input type="radio" name="learningMode" value="live-cohort"> Live Cohort</label>
+        <label><input type="radio" name="learningMode" value="1-on-1"> 1-on-1 Mentorship</label>
+      </div>
+    </div>
+
+    <!-- Checkbox (Multiple choices or Boolean) -->
+    <div class="form-group">
+      <label>
+        <input type="checkbox" name="agreeTerms" required> 
+        I agree to the Code of Conduct and Terms of Service <span style="color:red">*</span>
+      </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit">Submit Application</button>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03: Modern Tailwind UI Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 p-6 md:p-12 font-sans min-h-screen">
+
+  <div class="max-w-4xl mx-auto space-y-12">
+    
+    <!-- 1. Hero Header Component -->
+    <section class="text-center space-y-4 py-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        🚀 Web Development Fundamentals 2026
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+        Build Faster with <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">TailwindCSS</span>
+      </h1>
+      <p class="text-slate-400 max-w-xl mx-auto text-base md:text-lg">
+        Create pixel-perfect, accessible, and performant user interfaces without leaving your HTML templates.
+      </p>
+      <div class="flex items-center justify-center gap-4 pt-2">
+        <button class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg shadow-lg shadow-indigo-600/30 transition">
+          Get Started
+        </button>
+        <button class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-lg border border-slate-700 transition">
+          View Docs
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Interactive User Profile Card -->
+    <div class="max-w-md mx-auto bg-slate-800/80 border border-slate-700 backdrop-blur rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center gap-4">
+        <img class="w-16 h-16 rounded-full object-cover ring-2 ring-indigo-500" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar">
+        <div>
+          <h3 class="text-lg font-bold text-white">Elena Rostova</h3>
+          <p class="text-sm text-indigo-400">Senior Frontend Architect</p>
+          <span class="inline-block mt-1 text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded">
+            🟢 Active Now
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-3 gap-2 text-center border-y border-slate-700/60 py-3">
+        <div>
+          <p class="text-xs text-slate-400">Repositories</p>
+          <p class="text-base font-bold text-white mt-0.5">48</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Followers</p>
+          <p class="text-base font-bold text-white mt-0.5">1.2k</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Stars</p>
+          <p class="text-base font-bold text-white mt-0.5">3.8k</p>
+        </div>
+      </div>
+
+      <button class="w-full mt-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg text-sm transition">
+        View Full Profile
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>

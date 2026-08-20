@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 02: Responsive 3-Tier Pricing Table</title>
+  <style>
+    /* 
+      🎯 EXERCISE INSTRUCTIONS FOR MENTEES:
+      1. Use Flexbox or CSS Grid on `.pricing-grid` so cards sit side-by-side on desktop, 
+         and stack vertically on mobile screens (< 768px).
+      2. Style each `.card` with padding, subtle borders, and smooth hover elevation.
+      3. Make the `.featured` card visually distinct (e.g. blue border, highlighted badge).
+      4. Style the buttons so they stick to the bottom of each card.
+    */
+    body { font-family: system-ui, sans-serif; padding: 40px 20px; background: #f8fafc; }
+    h1 { text-align: center; margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+
+  <h1>Choose Your Plan</h1>
+
+  <div class="pricing-grid">
+    
+    <!-- Free Tier -->
+    <div class="card">
+      <h2>Starter</h2>
+      <p class="price">$0<span>/mo</span></p>
+      <ul>
+        <li>1 Project</li>
+        <li>Community Support</li>
+        <li>Basic Analytics</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <!-- Pro Tier (Featured) -->
+    <div class="card featured">
+      <div class="badge">Most Popular</div>
+      <h2>Professional</h2>
+      <p class="price">$29<span>/mo</span></p>
+      <ul>
+        <li>Unlimited Projects</li>
+        <li>Priority 24/7 Support</li>
+        <li>Advanced Analytics</li>
+        <li>Custom Domain</li>
+      </ul>
+      <button class="btn btn-primary">Upgrade to Pro</button>
+    </div>
+
+    <!-- Enterprise Tier -->
+    <div class="card">
+      <h2>Enterprise</h2>
+      <p class="price">$99<span>/mo</span></p>
+      <ul>
+        <li>Dedicated Account Manager</li>
+        <li>Custom SLA Guarantee</li>
+        <li>SSO & Audit Logs</li>
+      </ul>
+      <button class="btn">Contact Sales</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

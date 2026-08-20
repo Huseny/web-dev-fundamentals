@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solution 02: Responsive 3-Tier Pricing Table</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; padding: 40px 20px; background: #f8fafc; color: #1e293b; }
+    h1 { text-align: center; margin-bottom: 40px; font-size: 2rem; }
+
+    /* Responsive Grid Layout */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1050px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); }
+
+    /* Featured Card Styling */
+    .card.featured {
+      border: 2px solid #2563eb;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+    }
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2563eb;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .price { font-size: 2.5rem; font-weight: bold; margin: 16px 0; color: #0f172a; }
+    .price span { font-size: 1rem; color: #64748b; font-weight: normal; }
+
+    ul { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+    li { margin-bottom: 12px; color: #475569; display: flex; align-items: center; gap: 8px; }
+    li::before { content: "✓"; color: #16a34a; font-weight: bold; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <h1>Choose Your Plan</h1>
+
+  <div class="pricing-grid">
+    <div class="card">
+      <h2>Starter</h2>
+      <p class="price">$0<span>/mo</span></p>
+      <ul>
+        <li>1 Project</li>
+        <li>Community Support</li>
+        <li>Basic Analytics</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <div class="card featured">
+      <div class="badge">Most Popular</div>
+      <h2>Professional</h2>
+      <p class="price">$29<span>/mo</span></p>
+      <ul>
+        <li>Unlimited Projects</li>
+        <li>Priority 24/7 Support</li>
+        <li>Advanced Analytics</li>
+        <li>Custom Domain</li>
+      </ul>
+      <button class="btn btn-primary">Upgrade to Pro</button>
+    </div>
+
+    <div class="card">
+      <h2>Enterprise</h2>
+      <p class="price">$99<span>/mo</span></p>
+      <ul>
+        <li>Dedicated Account Manager</li>
+        <li>Custom SLA Guarantee</li>
+        <li>SSO & Audit Logs</li>
+      </ul>
+      <button class="btn">Contact Sales</button>
+    </div>
+  </div>
+
+</body>
+</html>

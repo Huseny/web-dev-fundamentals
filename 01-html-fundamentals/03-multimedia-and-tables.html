@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03: HTML5 Multimedia & Accessible Data Tables</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 30px auto; padding: 20px; line-height: 1.6; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fafc; }
+    caption { font-weight: bold; margin-bottom: 8px; caption-side: top; text-align: left; }
+    .media-box { background: #f8fafc; padding: 16px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <h1>Multimedia & Accessible Tables</h1>
+
+  <!-- ==================================================================== -->
+  <!-- 1. ACCESSIBLE DATA TABLE -->
+  <!-- ==================================================================== -->
+  <section>
+    <h2>Frontend Frameworks Comparison</h2>
+    <table>
+      <caption>Comparison of Top Modern Frontend Frameworks (2026)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Framework</th>
+          <th scope="col">Creator / Backing</th>
+          <th scope="col">Primary Language</th>
+          <th scope="col">State Paradigm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">React</th>
+          <td>Meta / Open Source</td>
+          <td>JavaScript / TypeScript (JSX)</td>
+          <td>Hooks & Component State</td>
+        </tr>
+        <tr>
+          <th scope="row">Vue.js</th>
+          <td>Evan You / Community</td>
+          <td>TypeScript / SFC Template</td>
+          <td>Reactivity & Composables</td>
+        </tr>
+        <tr>
+          <th scope="row">Svelte</th>
+          <td>Rich Harris / Vercel</td>
+          <td>TypeScript / Compiler</td>
+          <td>Runes & Reactive Declarations</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4"><em>Note: All three frameworks support full TypeScript integration.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 2. RESPONSIVE IMAGES & PICTURE ELEMENT -->
+  <!-- ==================================================================== -->
+  <section class="media-box">
+    <h2>Responsive Images with &lt;picture&gt;</h2>
+    <picture>
+      <!-- Serve WebP / AVIF if browser supports it -->
+      <source srcset="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" media="(min-width: 600px)">
+      <!-- Fallback image -->
+      <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" 
+           alt="Code editor showing JavaScript code on computer screen" 
+           loading="lazy" 
+           width="600" 
+           height="350"
+           style="max-width: 100%; height: auto; border-radius: 8px;">
+    </picture>
+  </section>
+
+</body>
+</html>
